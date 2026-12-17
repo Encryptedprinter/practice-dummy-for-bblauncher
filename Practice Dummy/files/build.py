@@ -32,14 +32,11 @@ class Stop(Exception):
     """A reason to stop, told to the player as it is."""
 
 
-def ask(question):
+def ask(name, sign, test, extra=''):
     if QUIET:
-        raise Stop('(test run) ' + question.splitlines()[0])
-    print('\n' + question + '\nTo stop, close this window.')
-    while True:
-        answer = input('> ').strip().strip('"').strip()
-        if answer:
-            return Path(answer)
+        raise Stop(f'(test run) Where is {name}?')
+    import finder
+    return finder.find(name, sign, test, near, extra)
 
 
 def is_launcher(folder):
@@ -48,6 +45,11 @@ def is_launcher(folder):
 
 def is_game(folder):
     return (folder / 'eboot.bin').is_file() and (folder / 'dvdroot_ps4').is_dir()
+
+
+def is_game_to_use(folder):
+    """For the search: the game itself, not an update or a launcher's merged copy beside it."""
+    return is_game(folder) and not folder.name.casefold().endswith(('-update', '-patch', '-mods')) and not folder.name.startswith('mod-game-')
 
 
 def near(path, test):
@@ -98,12 +100,7 @@ def find_launcher():
         return hit
     if folder := open_launcher():
         return folder
-    while True:
-        path = ask('Where is BBLauncher? Drag its folder (the one with "BB_Launcher.exe") onto this window and press Enter.\n'
-                   'Or open BBLauncher, close this window and run this again: then it is found by itself.')
-        if hit := near(path, is_launcher):
-            return hit
-        print(f'There is no BB_Launcher.exe in "{path}".')
+    return ask('BBLauncher', 'BB_Launcher.exe', is_launcher, 'Or open BBLauncher, close this window and run this again: then it is found by itself.')
 
 
 def find_game(launcher):
@@ -115,12 +112,9 @@ def find_game(launcher):
         folder = None
     if folder and is_game(folder):
         return folder
-    why = 'BBLauncher uses your game as one packed .zar file. The dummy needs the unpacked game folder.\n' if folder and folder.suffix.casefold() == '.zar' else ''
-    while True:
-        path = ask(why + 'Where is your game? Drag the Bloodborne folder (the one with eboot.bin) onto this window and press Enter.')
-        if hit := near(path, is_game):
-            return hit
-        print(f'There is no eboot.bin with a dvdroot_ps4 folder in "{path}".')
+    if folder and folder.suffix.casefold() == '.zar':
+        print('BBLauncher uses your game as one packed .zar file. The dummy needs the unpacked game folder.')
+    return ask('your game', 'eboot.bin', is_game_to_use)
 
 
 def update_of(game):

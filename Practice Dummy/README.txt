@@ -1,4 +1,4 @@
-PRACTICE DUMMY for BBLauncher (shadPS4)   v1.0
+PRACTICE DUMMY for BBLauncher (shadPS4)   v1.1
 ==============================================
 
 A Huntsman in the Hunter's Dream who lets you hit him. 999,999 HP, silent, never fights back, can always be parried.
@@ -6,8 +6,10 @@ A Huntsman in the Hunter's Dream who lets you hit him. 999,999 HP, silent, never
 
 INSTALL
   1. Unpack this folder.
-  2. Open BBLauncher, but not the game.
+  2. Close the game, if it is open.
   3. Run "Make Practice Dummy.cmd".
+     It looks for BBLauncher by itself and shows you what it found: press Enter. If it finds nothing, or the
+     wrong one, copy and paste the folder's address, or drag and drop the folder onto the window.
   4. In BBLauncher: Mod Manager, click "Practice Dummy", press Activate Mod. Then launch the game, offline.
 
 He stands in the ring of white flowers.
@@ -24,6 +26,8 @@ THE GAME CRASHES WHEN SOMETHING GETS HIT?
   open shadPS4 Settings and tick "Enable Red Zone Cpu Patches". It helped on the PC this was made on (i5-12400F).
 
 IF SOMETHING IS ODD
+  - It looks at folder names on your drives to find BBLauncher and your game, for about 20
+    seconds each. Nothing is opened, kept or sent.
   - You need your own Bloodborne, unpacked (not a .zar file), with the 1.09 update.
   - Offline only: deactivate him for online play.
   - Another mod for game parameters or the Dream can clash with him. The tool tells you which one.
